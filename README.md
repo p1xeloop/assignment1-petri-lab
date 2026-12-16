@@ -20,11 +20,12 @@ java -cp out PetriTests
 
 Main output (validation, divisions, Titan starves in tick 8 and is removed):
 
-![Main output](docs/screenshots/main-output.png)
+![Main output]
+<img width="623" height="203" alt="image" src="https://github.com/user-attachments/assets/883a4d5d-e276-4d02-8108-f7d42a00c144" />
+
 
 All tests passing (11 passed, 0 failed):
-
-![Tests](docs/screenshots/tests-passed.png)
+<img width="623" height="203" alt="image" src="https://github.com/user-attachments/assets/d26d5134-ba0f-4937-83cb-813623fadc87" />
 
 Class diagram:
 
