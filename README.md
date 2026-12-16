@@ -28,7 +28,8 @@ All tests passing (11 passed, 0 failed):
 ![Tests](test.png)
 
 Class diagram:
-![Uploading classes.png…]()
+<img width="1748" height="775" alt="classes" src="https://github.com/user-attachments/assets/b2a18d70-9676-4d4f-8d70-cdff5c5ec745" />
+
 
 
 
