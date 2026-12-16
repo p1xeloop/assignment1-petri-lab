@@ -1,0 +1,68 @@
+public class PetriTests {
+    private static int passed = 0, failed = 0;
+
+    private static void check(String name, boolean condition) {
+        if (condition) { passed++; System.out.println("PASS " + name); }
+        else { failed++; System.out.println("FAIL " + name); }
+    }
+
+    public static void main(String[] args) {
+        // NORMAL
+        Microbe m1 = new Microbe("Bob", "E.coli", 70, 1.5);
+        check("Normal constructor fields",
+                "Bob".equals(m1.getName()) &&
+                        "E.coli".equals(m1.getSpecies()) &&
+                        m1.getEnergy() == 70 &&
+                        m1.getSize() == 1.5);
+
+        m1.eat(10);
+        check("Normal eat(10): 70 -> 80", m1.getEnergy() == 80);
+
+        Microbe parent = new Microbe("Bob", "E.coli", 90, 1.0);
+        Microbe child = parent.divide();
+        check("Normal divide: 90 -> 45/45, gen 2, Bob-g2",
+                child != null &&
+                        parent.getEnergy() == 45 &&
+                        child.getEnergy() == 45 &&
+                        child.getGeneration() == 2 &&
+                        "Bob-g2".equals(child.getName()));
+
+        // BOUNDARY
+        Microbe zeroEnergy = new Microbe("Zero", "E.coli", 0, 1.0);
+        check("Boundary energy 0 is valid and alive",
+                zeroEnergy.getEnergy() == 0 && zeroEnergy.isAlive());
+
+        Microbe maxEnergy = new Microbe("Max", "E.coli", 95, 1.0);
+        maxEnergy.eat(50);
+        check("Boundary energy capped at 100", maxEnergy.getEnergy() == 100);
+
+        Microbe minSize = new Microbe("MinS", "E.coli", 50, 0.5);
+        Microbe maxSize = new Microbe("MaxS", "E.coli", 50, 10.0);
+        check("Boundary size 0.5 and 10.0 accepted",
+                minSize.getSize() == 0.5 && maxSize.getSize() == 10.0);
+
+        Microbe div80 = new Microbe("Div80", "E.coli", 80, 1.0);
+        Microbe div79 = new Microbe("Div79", "E.coli", 79, 1.0);
+        check("Boundary divide at 80 vs 79",
+                div80.divide() != null && div79.divide() == null);
+
+        // INVALID
+        Microbe invalid = new Microbe("", "E.coli", 500, -3);
+        check("Invalid constructor defaults",
+                "microbe".equals(invalid.getName()) &&
+                        invalid.getEnergy() == 50 &&
+                        invalid.getSize() == 1.0);
+
+        boolean nameChanged = m1.setName("  ");
+        check("Invalid setName blank returns false",
+                !nameChanged && "Bob".equals(m1.getName()));
+
+        check("Invalid setSize NaN returns false", !m1.setSize(Double.NaN));
+
+        PetriDish badDish = new PetriDish(" ", 500);
+        check("Invalid PetriDish defaults",
+                "dish".equals(badDish.getLabel()) && badDish.getCapacity() == 10);
+
+        System.out.println("Passed: " + passed + ", failed: " + failed);
+    }
+}
