@@ -21,11 +21,11 @@ java -cp out PetriTests
 Main output (validation, divisions, Titan starves in tick 8 and is removed):
 
 ![Main output]
-<img width="623" height="203" alt="image" src="https://github.com/user-attachments/assets/883a4d5d-e276-4d02-8108-f7d42a00c144" />
+<img width="790" height="193" alt="image" src="https://github.com/user-attachments/assets/03b4e2b2-d71c-4298-b336-d3a41e15f549" />
 
 
 All tests passing (11 passed, 0 failed):
-<img width="623" height="203" alt="image" src="https://github.com/user-attachments/assets/d26d5134-ba0f-4937-83cb-813623fadc87" />
+<img width="623" height="203" alt="image" src="https://github.com/user-attachments/assets/883a4d5d-e276-4d02-8108-f7d42a00c144" />
 
 Class diagram:
 
