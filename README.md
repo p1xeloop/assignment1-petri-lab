@@ -28,8 +28,9 @@ All tests passing (11 passed, 0 failed):
 ![Tests](test.png)
 
 Class diagram:
+![Uploading classes.png…]()
 
-![Class diagram](docs/classes.png)
+
 
 ## 4. Questions
 
